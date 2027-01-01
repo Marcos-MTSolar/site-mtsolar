@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Plus } from 'lucide-react';
+import SectionHeader from '../components/SectionHeader';
 
 // Lista de perguntas e respostas para a seção de Dúvidas Frequentes (FAQ)
 const faqItems = [
@@ -31,50 +33,34 @@ const faqItems = [
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  // Alterna o estado de abertura de cada pergunta
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
-    <section id="faq" className="py-24 bg-white">
-      <div className="container mx-auto px-6 max-w-4xl">
-        {/* Título Centralizado na cor #1B2F5E */}
-        <h2 className="text-4xl md:text-5xl font-black text-center mb-16 text-[#1B2F5E]">
-          Dúvidas Frequentes
-        </h2>
-        
-        <div className="space-y-4">
+    <section id="faq" className="section bg-white">
+      <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+        <SectionHeader title="Dúvidas Frequentes" />
+
+        <div className="border-t border-line">
           {faqItems.map((item, index) => {
             const isOpen = openIndex === index;
             return (
-              <div 
-                key={index} 
-                className="border-b border-gray-200"
-              >
-                <button
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full flex justify-between items-center py-6 text-left focus:outline-none group cursor-pointer"
-                >
-                  <span className="text-lg md:text-xl font-bold text-[#1B2F5E] group-hover:text-[#F5A623] transition-colors duration-300 pr-4">
+              <div key={item.question} className="border-b border-line">
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${index}`}
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-semibold text-primary"
+                  >
                     {item.question}
-                  </span>
-                  {/* Ícone de abrir/fechar na cor #F5A623 (+ que vira −) */}
-                  <span className="text-2xl font-bold text-[#F5A623] transition-transform duration-300 w-6 h-6 flex items-center justify-center select-none">
-                    {isOpen ? '−' : '+'}
-                  </span>
-                </button>
-                
-                {/* Accordion com transição CSS pura */}
-                <div 
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
+                    <Plus size={22} aria-hidden="true" className={`shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
+                  </button>
+                </h3>
+                <div
+                  id={`faq-${index}`}
+                  className={`grid transition-all duration-300 ${isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-gray-600 text-base md:text-lg leading-relaxed pb-6">
-                      {item.answer}
-                    </p>
+                    <p className="max-w-prose pb-6 text-lg leading-relaxed">{item.answer}</p>
                   </div>
                 </div>
               </div>

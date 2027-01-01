@@ -72,3 +72,11 @@ Desenvolver e estabilizar um site institucional de alta conversão para a MT Sol
     *   `src/App.tsx`
 
 
+
+*   **O que foi feito**: Seção "Novidades" com 4 posts (ECR, Fio B, Tarifa Hora Certa, iluminação pública) em `/novidades/<slug>`, textos em `src/content/posts.ts`. Correções: menu do celular não fechava; formulário bloqueado no iPhone; links quebrados do rodapé; título, descrição e ícone da aba; imagem de fundo mais leve.
+*   **Data e hora da alteração**: 01/01/2027 (America/Recife)
+*   **Arquivos modificados**: `index.html`, `public/favicon.png`, `src/App.tsx`, `src/content/posts.ts`, `src/pages/PostPage.tsx`, `src/sections/News.tsx`, `src/lib/goToSection.ts`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/sections/LeadForm.tsx`, `src/sections/Projects.tsx`, `src/assets/Usina.jpg`
+
+*   **O que foi feito**: Redesenho visual do site inteiro; cards de vídeo nas Novidades; espaço para fotos e vídeos da equipe em Nossos Serviços; fonte Inter hospedada no site; calculadora com Fio B e ECR para cliente novo (`src/lib/calculo-solar.ts` e `src/lib/simulacao.ts`, que substituem as fórmulas da seção 3; painel de 585 Wp e custo por kWp continuam). A promessa "até 95%" saiu. A página não mostra como os valores são calculados. **Rever a calculadora antes de 05/04/2027 (Hora Certa) e em 29/04/2027 (tarifas).**
+*   **Data e hora da alteração**: 01/01/2027 (America/Recife)
+*   **Arquivos modificados**: todos em `src/sections`, `src/components` e `src/pages`; `src/content`, `src/lib`, `src/index.css`, `src/App.tsx`, `README.md`
