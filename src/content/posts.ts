@@ -28,6 +28,7 @@ export interface Post {
 export const posts: Post[] = [
   {
     slug: 'ecr-2027',
+    video: '/videos/ecr.mp4',
     cover: { headline: 'ECR', question: 'O que muda na conta em 2027?', art: 'ecr' },
     tag: 'Energia Solar',
     title: 'ECR: o que muda na conta de quem tem energia solar em 2027',
@@ -53,6 +54,7 @@ export const posts: Post[] = [
   },
   {
     slug: 'fio-b',
+    video: '/videos/fio-b.mp4',
     cover: { headline: 'Fio B', question: 'O que é e quem paga?', art: 'fio-b' },
     tag: 'Energia Solar',
     title: 'Fio B em 2027: entenda a cobrança pelo uso da rede',
