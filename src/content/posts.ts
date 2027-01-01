@@ -73,6 +73,7 @@ export const posts: Post[] = [
   },
   {
     slug: 'tarifa-hora-certa',
+    video: '/videos/hora-certa.mp4',
     cover: { headline: 'Hora Certa', question: 'O preço vai variar com o horário', art: 'hora-certa' },
     tag: 'Conta de Luz',
     title: 'Tarifa Hora Certa: o preço da energia vai variar conforme o horário',
