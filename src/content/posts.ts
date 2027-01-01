@@ -10,7 +10,7 @@ export interface Post {
   summary: string;
   date: string;
   body: Block[];
-  sources: { label: string; url: string }[];
+  sources: { label: string; url?: string }[];
 }
 
 export const posts: Post[] = [
@@ -87,14 +87,15 @@ export const posts: Post[] = [
     body: [
       { type: 'p', text: 'A Contribuição de Iluminação Pública (CIP) é definida por cada município e cobrada na conta de luz. A Neoenergia Pernambuco arrecada o valor e repassa à prefeitura. Isso já acontecia.' },
       { type: 'h', text: 'O que mudou' },
-      { type: 'p', text: 'Para quem tem geração própria, a contribuição passou a ser calculada sobre o consumo total medido na unidade, sem descontar os créditos de energia solar, nos municípios em que a lei determina. Com isso, o valor da iluminação pública pode aumentar.' },
-      { type: 'p', text: 'Exemplo: uma casa que consome 1.000 kWh no mês e compensa 800 kWh com créditos passa a ser enquadrada pela faixa de 1.000 kWh, e não mais pela de 200 kWh.' },
+      { type: 'p', text: 'Antes, para quem tem geração própria, a contribuição era calculada sobre o que sobrava na fatura depois do abatimento dos créditos. Agora, conforme a legislação de cada município, ela é calculada sobre todo o consumo da rede, antes do abatimento. Com isso, o valor da iluminação pública pode aumentar.' },
+      { type: 'p', text: 'No exemplo divulgado pela Neoenergia: uma casa consome 100 kWh da rede e compensa 70 kWh com a energia da sua usina. Antes, a iluminação pública era calculada sobre 30 kWh. Agora, é calculada sobre 100 kWh.' },
       { type: 'h', text: 'Onde vale' },
       { type: 'p', text: 'Segundo a imprensa local, Recife e Jaboatão dos Guararapes adotam o novo cálculo, e outras cidades de Pernambuco também. A aplicação depende da lei de cada município.' },
       { type: 'h', text: 'Dúvidas sobre o valor' },
       { type: 'p', text: 'As alíquotas e isenções são definidas pela prefeitura. A Neoenergia Pernambuco atende pelo WhatsApp (81) 3217-6990. Se quiser ajuda para entender a sua fatura, fale com a MT Solar.' },
     ],
     sources: [
+      { label: 'Comunicado da Neoenergia Pernambuco aos clientes, 16/12/2026' },
       { label: 'Jamildo.com, 17/12/2026', url: 'https://jamildo.com/economia/recife-e-jaboatao-vao-cobrar-mais-pela-iluminacao-publica-de-quem-tem-energia-solar.html' },
       { label: 'Portal Spy, 04/12/2026', url: 'https://www.portalspy.com.br/2026/12/neoenergia-pe-confirma-ajuste-em.html' },
     ],

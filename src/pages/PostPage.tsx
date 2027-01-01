@@ -31,9 +31,11 @@ export default function PostPage({ post }: { post: Post }) {
         <p className="text-sm text-gray-400 mt-10">
           Fontes:{' '}
           {post.sources.map((source, i) => (
-            <span key={source.url}>
+            <span key={source.label}>
               {i > 0 && ', '}
-              <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">{source.label}</a>
+              {source.url
+                ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">{source.label}</a>
+                : source.label}
             </span>
           ))}
           . Regras sujeitas a mudanças pela ANEEL e pelos municípios.
