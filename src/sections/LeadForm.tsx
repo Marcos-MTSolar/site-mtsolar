@@ -34,10 +34,9 @@ export default function LeadForm() {
 
     const url = `https://wa.me/5581986349054?text=${encodeURIComponent(mensagem)}`;
 
-    setTimeout(() => {
-      window.open(url, '_blank');
-      setStatus('success');
-    }, 800);
+    // Abrir direto no clique: com atraso, o iPhone bloqueia a nova aba.
+    window.open(url, '_blank');
+    setStatus('success');
   };
 
   const resetForm = () => {
@@ -70,9 +69,9 @@ export default function LeadForm() {
               <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <CheckCircle size={48} />
               </div>
-              <h3 className="text-2xl font-black text-emerald-800 mb-4">✅ Mensagem enviada com sucesso!</h3>
+              <h3 className="text-2xl font-black text-emerald-800 mb-4">Falta só enviar no WhatsApp</h3>
               <p className="text-emerald-700 font-medium mb-8 leading-relaxed">
-                Obrigado por entrar em contato, <span className="font-bold">{formData.name}</span>! Um de nossos atendentes vai retornar em breve pelo WhatsApp. Estamos ansiosos para ajudar você a economizar na conta de luz! ☀️
+                Obrigado, <span className="font-bold">{formData.name}</span>! Abrimos o WhatsApp com a sua mensagem pronta: toque em enviar para recebermos o pedido. Se não abriu, <a className="underline font-bold" href="https://wa.me/5581986349054" target="_blank" rel="noopener noreferrer">fale com a gente por aqui</a>.
               </p>
               <button 
                 onClick={resetForm}

@@ -72,3 +72,7 @@ Desenvolver e estabilizar um site institucional de alta conversão para a MT Sol
     *   `src/App.tsx`
 
 
+
+*   **O que foi feito**: Seção "Novidades" com 4 posts (ECR, Fio B, Tarifa Hora Certa, iluminação pública) em `/novidades/<slug>`, textos em `src/content/posts.ts`. Correções: menu do celular não fechava; formulário bloqueado no iPhone; links quebrados do rodapé; título, descrição e ícone da aba; imagem de fundo mais leve.
+*   **Data e hora da alteração**: 01/01/2027 (America/Recife)
+*   **Arquivos modificados**: `index.html`, `public/favicon.png`, `src/App.tsx`, `src/content/posts.ts`, `src/pages/PostPage.tsx`, `src/sections/News.tsx`, `src/lib/goToSection.ts`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/sections/LeadForm.tsx`, `src/sections/Projects.tsx`, `src/assets/Usina.jpg`

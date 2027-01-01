@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { cn } from '../lib/utils';
 import logo from '../assets/logo-mtsolar.png';
+import { goToSection } from '../lib/goToSection';
 
 const navLinks = [
   { name: 'Quem Somos', href: '#quem-somos' },
   { name: 'Serviços', href: '#servicos' },
+  { name: 'Novidades', href: '#novidades' },
   { name: 'Calculadora', href: '#calculadora' },
   { name: 'Projetos', href: '#projetos' },
   { name: 'Contato', href: '#contato' },
@@ -30,9 +32,9 @@ export default function Header() {
         isScrolled ? "py-3 shadow-md" : "py-5 shadow-sm"
       )}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
+      <div className="relative z-50 container mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
-        <a href="#hero" className="flex items-center gap-3">
+        <a href="/#hero" className="flex items-center gap-3">
           <img src={logo} alt="MT Solar" className="h-10 w-auto" />
         </a>
 
@@ -44,7 +46,7 @@ export default function Header() {
               href={link.href}
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById(link.href.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' });
+                goToSection(link.href.replace('#', ''));
               }}
               className="text-sm font-bold text-primary hover:text-secondary transition-colors"
             >
@@ -53,7 +55,7 @@ export default function Header() {
           ))}
           <button
             onClick={() => {
-              document.getElementById('calculadora')?.scrollIntoView({ behavior: 'smooth' });
+              goToSection('calculadora');
             }}
             className="bg-secondary text-primary px-6 py-2.5 rounded-xl font-black shadow-lg shadow-secondary/20 hover:scale-105 active:scale-95 transition-all"
           >
@@ -82,7 +84,7 @@ export default function Header() {
             onClick={(e) => {
               e.preventDefault();
               setIsMenuOpen(false);
-              document.getElementById(link.href.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' });
+              goToSection(link.href.replace('#', ''));
             }}
             className="text-2xl font-black text-primary hover:text-secondary transition-colors"
           >
@@ -92,7 +94,7 @@ export default function Header() {
         <button
           onClick={() => {
             setIsMenuOpen(false);
-            document.getElementById('calculadora')?.scrollIntoView({ behavior: 'smooth' });
+            goToSection('calculadora');
           }}
           className="bg-secondary text-primary px-10 py-4 rounded-2xl font-black text-xl shadow-xl"
         >
