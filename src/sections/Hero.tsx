@@ -6,7 +6,7 @@ import { goToSection } from '../lib/goToSection';
 const facts = [
   { title: '+5 anos', text: 'de experiência da equipe' },
   { title: 'Todo tipo de projeto', text: 'residenciais, comerciais e industriais' },
-  { title: 'Até 2 horas', text: 'para responder ao seu contato' },
+  { title: 'Até 2 horas', text: 'para responder, de segunda a sexta, em horário comercial' },
 ];
 
 export default function Hero() {

@@ -5,6 +5,8 @@ export const contacts = [
 
 export const email = 'mtsolar.energia@gmail.com';
 export const instagram = 'https://instagram.com/mtsolar_';
+// Link das avaliações no Google. Vazio = o botão não aparece.
+export const googleReviewsUrl: string = '';
 export const mapsUrl =
   'https://maps.google.com/?q=Rua+Rossini+Roosevelt+de+Albuquerque,+10,+Sala+103,+Piedade,+Jaboatão+dos+Guararapes,+PE';
 export const addressLines = [

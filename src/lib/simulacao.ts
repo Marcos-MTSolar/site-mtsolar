@@ -4,9 +4,15 @@ import { PADRAO, consumoPelaConta, projetar, tarifaFinal, type Ligacao } from '.
 
 export type TipoImovel = 'residencial' | 'comercial';
 
-// Valores que o site já usava e que não fazem parte da referência.
 const POTENCIA_PAINEL_W = 585;
-const CUSTO_POR_KWP = 4200;
+
+// Preço de venda por kWp, arredondado a partir das propostas da empresa (out a dez/2026).
+// O piso de cada faixa evita que um sistema maior saia mais barato que um menor.
+function precoEstimado(kwp: number) {
+  if (kwp < 5) return kwp * 3000;
+  if (kwp < 7) return Math.max(kwp * 2500, 15000);
+  return Math.max(kwp * 2300, 17500);
+}
 
 // Premissas da referência para um cliente novo.
 const SIMULTANEIDADE: Record<TipoImovel, number> = { residencial: 0.3, comercial: 0.6 };
@@ -23,7 +29,7 @@ export function simular(consumoKwhMes: number, tipo: TipoImovel, ligacao: Ligaca
   const kwp = (paineis * POTENCIA_PAINEL_W) / 1000;
   const r = projetar({
     consumoKwhMes, kwp, ligacao, ...CONEXAO,
-    investimento: kwp * CUSTO_POR_KWP,
+    investimento: precoEstimado(kwp),
     simultaneidade: SIMULTANEIDADE[tipo],
     clientePagaIcms: true,
     reajusteAnual: REAJUSTE_ANUAL,

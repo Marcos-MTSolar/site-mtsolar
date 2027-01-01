@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
+import { googleReviewsUrl } from '../lib/contact';
 
 // Dados dos depoimentos dos clientes
 const testimonials = [
@@ -40,6 +41,12 @@ export default function Testimonials() {
             </figure>
           ))}
         </div>
+
+        {googleReviewsUrl && (
+          <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8 inline-flex px-7 py-4">
+            Ver avaliações no Google
+          </a>
+        )}
       </div>
     </section>
   );

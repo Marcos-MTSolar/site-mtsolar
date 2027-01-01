@@ -11,7 +11,8 @@ import obraRuy2 from '../assets/projetos/obra-ruy-barbosa-2.jpeg';
 import obraSubestacao from '../assets/projetos/obra-subestacao.jpeg';
 import obraUsinaGrande from '../assets/projetos/obra-usina-grande.jpeg';
 
-const projectsData = [
+// `power` (ex.: '75 kWp') e a cidade em `location` aparecem na foto. Preencher só com dado confirmado.
+const projectsData: { id: number; title: string; location: string; power?: string; image: string; tag: string; size?: string }[] = [
   { id: 1, title: 'Arte do Saber', location: 'Escola - Pernambuco', image: obraArte, tag: 'Educação' },
   { id: 2, title: 'Fazenda Solar I', location: 'Usinas - Nordeste', image: obraFazenda1, tag: 'Agronegócio', size: 'col-span-2 row-span-2' },
   { id: 3, title: 'Fazenda Solar II', location: 'Usinas - Nordeste', image: obraFazenda2, tag: 'Agronegócio' },
@@ -38,7 +39,7 @@ export default function Projects() {
               <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-dark via-dark/80 to-transparent px-4 pb-4 pt-14 text-white">
                 <h3 className="font-bold leading-snug md:text-lg">{project.title}</h3>
-                <p className="mt-0.5 text-sm text-[#DCE3F1]">{project.tag}<span className="hidden sm:inline">, {project.location}</span></p>
+                <p className="mt-0.5 text-sm text-[#DCE3F1]">{project.tag}<span className="hidden sm:inline">, {project.location}</span>{project.power && ` · ${project.power}`}</p>
               </figcaption>
             </figure>
           ))}

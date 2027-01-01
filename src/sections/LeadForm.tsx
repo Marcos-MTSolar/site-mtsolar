@@ -56,7 +56,7 @@ export default function LeadForm() {
         <div>
           <h2 className="section-title text-white">Solicite seu orçamento gratuito</h2>
           <p className="mt-4 text-lg leading-relaxed text-[#DCE3F1]">
-            Nossa equipe responde em até <strong className="text-secondary">2 horas</strong>
+            Nossa equipe responde em até <strong className="text-secondary">2 horas</strong>, de segunda a sexta, em horário comercial.
           </p>
 
           <ul className="mt-10 space-y-6">

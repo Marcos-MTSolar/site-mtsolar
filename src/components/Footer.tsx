@@ -14,7 +14,7 @@ export default function Footer() {
             <img src={logo} alt="MT Solar, página inicial" width={2832} height={1357} className="h-14 w-auto" loading="lazy" />
           </a>
           <p className="mt-6 max-w-sm leading-relaxed">
-            Líder em soluções de energia fotovoltaica para residências, comércios e escolas em todo o Nordeste brasileiro.
+            Soluções em energia solar em Pernambuco, Alagoas e Paraíba, para residências, comércios e escolas.
           </p>
         </div>
 
