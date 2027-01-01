@@ -1,4 +1,5 @@
-import { MapPin } from 'lucide-react';
+import SectionHeader from '../components/SectionHeader';
+import { cn } from '../lib/utils';
 
 // Importando as imagens reais
 import obraArte from '../assets/projetos/obra-arte-do-saber.jpeg';
@@ -12,58 +13,34 @@ import obraUsinaGrande from '../assets/projetos/obra-usina-grande.jpeg';
 
 const projectsData = [
   { id: 1, title: 'Arte do Saber', location: 'Escola - Pernambuco', image: obraArte, tag: 'Educação' },
-  { id: 2, title: 'Fazenda Solar I', location: 'Usinas - Nordeste', image: obraFazenda1, tag: 'Agronegócio' },
+  { id: 2, title: 'Fazenda Solar I', location: 'Usinas - Nordeste', image: obraFazenda1, tag: 'Agronegócio', size: 'col-span-2 row-span-2' },
   { id: 3, title: 'Fazenda Solar II', location: 'Usinas - Nordeste', image: obraFazenda2, tag: 'Agronegócio' },
   { id: 4, title: 'Residencial Recife', location: 'Recife - PE', image: obraResidencial, tag: 'Residencial' },
   { id: 5, title: 'Escola Ruy Barbosa I', location: 'Recife - PE', image: obraRuy1, tag: 'Educação' },
   { id: 6, title: 'Escola Ruy Barbosa II', location: 'Recife - PE', image: obraRuy2, tag: 'Educação' },
   { id: 7, title: 'Subestação Elétrica', location: 'Infraestrutura', image: obraSubestacao, tag: 'Indústria' },
-  { id: 8, title: 'Usina Industrial', location: 'Grande Escala', image: obraUsinaGrande, tag: 'Usinas' },
+  { id: 8, title: 'Usina Industrial', location: 'Grande Escala', image: obraUsinaGrande, tag: 'Usinas', size: 'col-span-2' },
 ];
 
 export default function Projects() {
   return (
-    <section id="projetos" className="py-24 bg-[#1B2F5E]">
-      <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-[#F5A623] font-black tracking-[0.2em] uppercase mb-4 block">Portfólio</span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6">Projetos Realizados</h2>
-          <p className="text-gray-300 text-lg">
-            Energia solar de verdade no Nordeste. Conheça algumas de nossas instalações de alta performance.
-          </p>
-        </div>
+    <section id="projetos" className="section bg-white">
+      <div className="wrap">
+        <SectionHeader
+          label="Portfólio"
+          title="Projetos Realizados"
+          text="Energia solar de verdade no Nordeste. Conheça algumas de nossas instalações de alta performance."
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-12 grid auto-rows-[11.5rem] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[14rem] md:gap-4 lg:grid-cols-4">
           {projectsData.map((project) => (
-            <div 
-              key={project.id}
-              className="group relative bg-white/5 rounded-[2rem] overflow-hidden border border-white/10 hover:border-[#F5A623] transition-all duration-500"
-            >
-              {/* Image Container with CSS Zoom */}
-              <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                />
-                <div className="absolute top-4 left-4">
-                  <span className="bg-[#F5A623] text-[#1B2F5E] px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
-                    {project.tag}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex items-center gap-2 text-[#F5A623] text-sm mb-2">
-                  <MapPin size={14} />
-                  <span className="font-medium opacity-80">{project.location}</span>
-                </div>
-                <h3 className="text-xl font-bold text-white group-hover:text-[#F5A623] transition-colors">
-                  {project.title}
-                </h3>
-              </div>
-            </div>
+            <figure key={project.id} className={cn('relative isolate overflow-hidden rounded-xl bg-primary', project.size)}>
+              <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-dark via-dark/80 to-transparent px-4 pb-4 pt-14 text-white">
+                <h3 className="font-bold leading-snug md:text-lg">{project.title}</h3>
+                <p className="mt-0.5 text-sm text-[#DCE3F1]">{project.tag}<span className="hidden sm:inline">, {project.location}</span></p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

@@ -1,3 +1,10 @@
+import type { Art } from '../components/CoverArt';
+
+// COMO PUBLICAR UM VÍDEO
+// 1. Coloque o arquivo vertical (9:16, .mp4) em public/videos/, por exemplo public/videos/fio-b.mp4
+// 2. No post, acrescente:  video: '/videos/fio-b.mp4',
+// 3. Opcional, para trocar a capa ilustrada por uma imagem 9:16:  poster: '/videos/fio-b.jpg',
+
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'h'; text: string }
@@ -11,11 +18,17 @@ export interface Post {
   date: string;
   body: Block[];
   sources: { label: string; url?: string }[];
+  /** Capa do card de vídeo. Posts sem vídeo previsto não têm capa. */
+  cover?: { headline: string; question: string; art: Art };
+  /** Caminho em public/, ex.: '/videos/fio-b.mp4'. Sem ele, a capa mostra "Vídeo em breve". */
+  video?: string;
+  poster?: string;
 }
 
 export const posts: Post[] = [
   {
     slug: 'ecr-2027',
+    cover: { headline: 'ECR', question: 'O que muda na conta em 2027?', art: 'ecr' },
     tag: 'Energia Solar',
     title: 'ECR: o que muda na conta de quem tem energia solar em 2027',
     summary: 'Desde 1º de janeiro de 2027 há um novo encargo sobre a energia compensada. Entenda quem paga e o que fazer.',
@@ -40,6 +53,7 @@ export const posts: Post[] = [
   },
   {
     slug: 'fio-b',
+    cover: { headline: 'Fio B', question: 'O que é e quem paga?', art: 'fio-b' },
     tag: 'Energia Solar',
     title: 'Fio B em 2027: entenda a cobrança pelo uso da rede',
     summary: 'Em 2027 quem está na regra nova paga 75% do Fio B sobre a energia compensada. Veja o que isso significa.',
@@ -57,6 +71,7 @@ export const posts: Post[] = [
   },
   {
     slug: 'tarifa-hora-certa',
+    cover: { headline: 'Hora Certa', question: 'O preço vai variar com o horário', art: 'hora-certa' },
     tag: 'Conta de Luz',
     title: 'Tarifa Hora Certa: o preço da energia vai variar conforme o horário',
     summary: 'Sistemas solares conectados a partir de 5 de abril de 2027 entram direto na tarifa por horário.',

@@ -13,6 +13,12 @@ Este é o site institucional da MT Solar, construído com React, Vite, TypeScrip
    npm run dev
    ```
 
+## 🎬 Como adicionar vídeos e fotos
+
+- **Vídeos das Novidades:** coloque o `.mp4` vertical (9:16) em `public/videos/` e acrescente `video: '/videos/nome.mp4'` ao post em `src/content/posts.ts`. Sem o campo, o card mostra "Vídeo em breve".
+- **Equipe em campo:** coloque fotos (jpg, png, webp) ou vídeos (mp4) em `src/assets/equipe/`. Eles aparecem sozinhos em "Nossos Serviços", em ordem alfabética. Legendas opcionais em `src/content/equipe.ts`. Fotos HEIC do iPhone precisam ser convertidas para JPG.
+- **Foto ou vídeo de cada serviço:** `src/content/services.ts`.
+
 ## 📦 Instruções de Deploy
 
 ### 1. Build de Produção

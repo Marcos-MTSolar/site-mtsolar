@@ -1,24 +1,30 @@
-import { useState, type FormEvent } from 'react';
-import { CheckCircle, MessageSquare, Loader2 } from 'lucide-react';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { CheckCircle, Mail, MapPin } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
+import { addressLines, contacts, email, mapsUrl, whatsappUrl } from '../lib/contact';
+
+const emptyForm = {
+  name: '',
+  whatsapp: '',
+  location: '',
+  type: 'Residencial',
+  consumption: '',
+  message: '',
+};
 
 export default function LeadForm() {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
-  const [formData, setFormData] = useState({
-    name: '',
-    whatsapp: '',
-    location: '',
-    type: 'Residencial',
-    consumption: '',
-    message: ''
-  });
-
+  const [sent, setSent] = useState(false);
+  const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState<Record<string, boolean>>({});
 
+  const set = (field: keyof typeof emptyForm) => (e: { target: { value: string } }) =>
+    setFormData({ ...formData, [field]: e.target.value });
+
   const validate = () => {
-    const newErrors: Record<string, boolean> = {
+    const newErrors = {
       name: !formData.name,
       whatsapp: !formData.whatsapp,
-      location: !formData.location
+      location: !formData.location,
     };
     setErrors(newErrors);
     return !Object.values(newErrors).some(Boolean);
@@ -29,156 +35,105 @@ export default function LeadForm() {
     if (!validate()) return;
 
     const { name, whatsapp, location, type, consumption, message: messageExtra } = formData;
-    
+
     const mensagem = `🌞 *Novo Lead - MT Solar*\n\n👤 *Nome:* ${name}\n📱 *WhatsApp:* ${whatsapp}\n📍 *Cidade/UF:* ${location}\n🏠 *Tipo:* ${type}\n⚡ *Consumo:* ${consumption || '0'} kWh/mês\n💬 ${messageExtra || 'Sem mensagem'}\n---\n_Enviado pelo site mtsolarpe.com.br_`;
 
-    const url = `https://wa.me/5581986349054?text=${encodeURIComponent(mensagem)}`;
-
     // Abrir direto no clique: com atraso, o iPhone bloqueia a nova aba.
-    window.open(url, '_blank');
-    setStatus('success');
+    window.open(whatsappUrl(contacts[1].number, mensagem), '_blank');
+    setSent(true);
   };
 
   const resetForm = () => {
-    setFormData({
-      name: '',
-      whatsapp: '',
-      location: '',
-      type: 'Residencial',
-      consumption: '',
-      message: ''
-    });
-    setStatus('idle');
+    setFormData(emptyForm);
+    setSent(false);
   };
 
+  const fieldClass = (field: string) => `field ${errors[field] ? 'border-red-600' : ''}`;
+
   return (
-    <section id="contato" className="py-24 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="max-w-2xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">
-            Solicite seu orçamento gratuito
-          </h2>
-          <p className="text-gray-500 text-lg font-medium">
-            Nossa equipe responde em até <span className="text-secondary font-bold">2 horas</span>
+    <section id="contato" className="section bg-primary text-white">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div>
+          <h2 className="section-title text-white">Solicite seu orçamento gratuito</h2>
+          <p className="mt-4 text-lg leading-relaxed text-[#DCE3F1]">
+            Nossa equipe responde em até <strong className="text-secondary">2 horas</strong>
           </p>
+
+          <ul className="mt-10 space-y-6">
+            {contacts.map((c) => (
+              <li key={c.number} className="flex gap-4">
+                <span className="mt-1 text-secondary"><WhatsAppIcon size={22} /></span>
+                <a href={whatsappUrl(c.number)} target="_blank" rel="noopener noreferrer" className="group">
+                  <span className="block text-[#C3CCDF]">{c.name}</span>
+                  <span className="block text-xl font-semibold group-hover:underline">{c.label}</span>
+                </a>
+              </li>
+            ))}
+            <li className="flex gap-4">
+              <Mail size={22} className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
+              <a href={`mailto:${email}`} className="hover:underline">{email}</a>
+            </li>
+            <li className="flex gap-4">
+              <MapPin size={22} className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {addressLines.map((line) => <span key={line} className="block">{line}</span>)}
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <div className="max-w-[600px] mx-auto">
-          {status === 'success' ? (
-            <div className="bg-emerald-50 border-2 border-emerald-100 p-12 rounded-[3rem] text-center">
-              <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle size={48} />
-              </div>
-              <h3 className="text-2xl font-black text-emerald-800 mb-4">Falta só enviar no WhatsApp</h3>
-              <p className="text-emerald-700 font-medium mb-8 leading-relaxed">
-                Obrigado, <span className="font-bold">{formData.name}</span>! Abrimos o WhatsApp com a sua mensagem pronta: toque em enviar para recebermos o pedido. Se não abriu, <a className="underline font-bold" href="https://wa.me/5581986349054" target="_blank" rel="noopener noreferrer">fale com a gente por aqui</a>.
+        <div className="rounded-xl bg-white p-6 text-body md:p-9">
+          {sent ? (
+            <div role="status" className="flex h-full flex-col items-start justify-center">
+              <CheckCircle size={48} className="text-[#128C4A]" aria-hidden="true" />
+              <h3 className="mt-5 text-2xl font-bold text-primary">Falta só enviar no WhatsApp</h3>
+              <p className="mt-3 text-lg leading-relaxed">
+                Obrigado, <strong className="text-primary">{formData.name}</strong>! Abrimos o WhatsApp com a sua mensagem pronta: toque em enviar para recebermos o pedido. Se não abriu, <a className="text-link" href="https://wa.me/5581986349054" target="_blank" rel="noopener noreferrer">fale com a gente por aqui</a>.
               </p>
-              <button 
-                onClick={resetForm}
-                className="w-full bg-primary text-white py-5 rounded-2xl font-black text-xl hover:bg-dark transition-all shadow-xl"
-              >
+              <button type="button" onClick={resetForm} className="btn mt-8 bg-primary text-white hover:bg-dark">
                 Fazer nova simulação
               </button>
             </div>
           ) : (
-            <div className="bg-light p-8 md:p-12 rounded-[3rem] border border-gray-100 shadow-2xl shadow-primary/5">
-              <form onSubmit={handleWhatsAppRedirect} className="space-y-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary flex items-center gap-2">
-                    Nome Completo *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ex: João da Silva"
-                    value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className={`w-full px-6 py-4 rounded-2xl bg-white border-2 outline-none transition-all ${errors.name ? 'border-red-500' : 'border-transparent focus:border-secondary'}`}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-primary">WhatsApp *</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="(81) 99999-9999"
-                      value={formData.whatsapp}
-                      onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
-                      className={`w-full px-6 py-4 rounded-2xl bg-white border-2 outline-none transition-all ${errors.whatsapp ? 'border-red-500' : 'border-transparent focus:border-secondary'}`}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-primary">Cidade / Estado *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Ex: Recife/PE"
-                      value={formData.location}
-                      onChange={(e) => setFormData({...formData, location: e.target.value})}
-                      className={`w-full px-6 py-4 rounded-2xl bg-white border-2 outline-none transition-all ${errors.location ? 'border-red-500' : 'border-transparent focus:border-secondary'}`}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-primary">Tipo de Instalação</label>
-                    <select
-                      value={formData.type}
-                      onChange={(e) => setFormData({...formData, type: e.target.value})}
-                      className="w-full px-6 py-4 rounded-2xl bg-white border-2 border-transparent focus:border-secondary outline-none transition-all appearance-none"
-                    >
-                      <option>Residencial</option>
-                      <option>Comercial</option>
-                      <option>Industrial</option>
-                      <option>Escola</option>
-                      <option>Usina de Solo</option>
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-primary">Consumo (kWh/mês)</label>
-                    <input
-                      type="number"
-                      placeholder="Ex: 500"
-                      value={formData.consumption}
-                      onChange={(e) => setFormData({...formData, consumption: e.target.value})}
-                      className="w-full px-6 py-4 rounded-2xl bg-white border-2 border-transparent focus:border-secondary outline-none transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary">Mensagem (Opcional)</label>
-                  <textarea
-                    rows={4}
-                    placeholder="Como podemos te ajudar?"
-                    value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="w-full px-6 py-4 rounded-2xl bg-white border-2 border-transparent focus:border-secondary outline-none transition-all resize-none"
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="w-full bg-secondary text-primary py-5 rounded-2xl font-black text-xl shadow-xl shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
-                >
-                  {status === 'loading' ? (
-                    <Loader2 className="animate-spin" size={24} />
-                  ) : (
-                    <>
-                      Solicitar Orçamento Gratuito
-                      <MessageSquare size={24} />
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
+            <form onSubmit={handleWhatsAppRedirect} className="grid gap-5 sm:grid-cols-2">
+              <Field id="lead-nome" label="Nome Completo *" wide>
+                <input id="lead-nome" type="text" autoComplete="name" required placeholder="Ex: João da Silva" value={formData.name} onChange={set('name')} className={fieldClass('name')} />
+              </Field>
+              <Field id="lead-whatsapp" label="WhatsApp *">
+                <input id="lead-whatsapp" type="tel" autoComplete="tel" required placeholder="(81) 99999-9999" value={formData.whatsapp} onChange={set('whatsapp')} className={fieldClass('whatsapp')} />
+              </Field>
+              <Field id="lead-cidade" label="Cidade / Estado *">
+                <input id="lead-cidade" type="text" required placeholder="Ex: Recife/PE" value={formData.location} onChange={set('location')} className={fieldClass('location')} />
+              </Field>
+              <Field id="lead-tipo" label="Tipo de Instalação">
+                <select id="lead-tipo" value={formData.type} onChange={set('type')} className="field">
+                  <option>Residencial</option>
+                  <option>Comercial</option>
+                  <option>Industrial</option>
+                  <option>Escola</option>
+                  <option>Usina de Solo</option>
+                </select>
+              </Field>
+              <Field id="lead-consumo" label="Consumo (kWh/mês)">
+                <input id="lead-consumo" type="number" placeholder="Ex: 500" value={formData.consumption} onChange={set('consumption')} className="field" />
+              </Field>
+              <Field id="lead-mensagem" label="Mensagem (Opcional)" wide>
+                <textarea id="lead-mensagem" rows={4} placeholder="Como podemos te ajudar?" value={formData.message} onChange={set('message')} className="field resize-none" />
+              </Field>
+              <button type="submit" className="btn-primary text-lg sm:col-span-2">Solicitar Orçamento Gratuito</button>
+            </form>
           )}
         </div>
       </div>
     </section>
+  );
+}
+
+function Field({ id, label, wide, children }: { id: string; label: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <div className={wide ? 'sm:col-span-2' : undefined}>
+      <label htmlFor={id} className="mb-2 block font-semibold text-primary">{label}</label>
+      {children}
+    </div>
   );
 }

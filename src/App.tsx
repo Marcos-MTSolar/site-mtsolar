@@ -20,11 +20,15 @@ function App() {
   // Ao chegar por um link como /#contato, rola até a seção depois que a página monta.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView();
+    go();
+    // A fonte muda a altura dos textos: acerta a posição quando ela termina de carregar.
+    document.fonts.ready.then(go);
   }, []);
 
   return (
-    <div className="relative">
+    <div>
       <Header />
       <main>
         {post ? <PostPage post={post} /> : (
